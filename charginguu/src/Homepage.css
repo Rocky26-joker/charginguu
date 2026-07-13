@@ -1,0 +1,28 @@
+ .run-wrapper{
+   overflow: hidden;
+  width: 100%;
+}
+.feature-grid{
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scrollLeft 16s linear infinite;
+}
+.feature-grid article {
+  flex: 0 0 260px; 
+ color: aliceblue;
+background: #0E86BC;
+background: linear-gradient(315deg, #0E86BC, #694CDB);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+} 
+
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+} 
+.run-wrapper:hover .feature-grid {
+  animation-play-state: paused;
+} 
+

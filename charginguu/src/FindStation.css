@@ -1,0 +1,68 @@
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 36, 63, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.welcome-modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 36px 32px;
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.welcome-icon {
+  font-size: 32px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.welcome-modal h3 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.welcome-modal p {
+  color: #6f6a5c;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.find-station-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.find-station-header {
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.station-search-form {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 18px auto 0;
+}
+
+.station-search-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 36, 63, 0.15);
+  font-size: 14px;
+}
+
+.map-wrapper {
+  flex: 1;
+}
