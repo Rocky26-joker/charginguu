@@ -3,9 +3,11 @@ import './Homepage.css'
 import './FindStation'
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import OtpCreation from './OtpCreation';
 
 const HomePage = () => {
   const [form, setForm] = useState({ email: "", password: "" });
+  const [showOtp, setShowOtp] = useState(false);
   const navigate = useNavigate();
 
   function handleChange(e) {
@@ -134,7 +136,15 @@ const HomePage = () => {
             <button type="submit" className="button primary-btn">Log in</button>
             <div className="login-footnote">
               <a href="#">Forgot password?</a>
-              <a href="/register">Create account</a>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowOtp(true);
+                }}
+              >
+                Create account
+              </a>
             </div>
           </form>
         </div>
@@ -147,6 +157,51 @@ const HomePage = () => {
           </ul>
         </div>
       </section>
+
+      {showOtp && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000,
+            padding: 16,
+          }}
+          onClick={() => setShowOtp(false)}
+        >
+          <div
+            style={{
+              width: '100%',
+              maxWidth: 440,
+              borderRadius: 20,
+              overflow: 'hidden',
+              boxShadow: '0 24px 70px rgba(0,0,0,0.35)',
+              background: '#0B0E14',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'flex-end', padding: 12 }}>
+              <button
+                onClick={() => setShowOtp(false)}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#fff',
+                  fontSize: 24,
+                  cursor: 'pointer',
+                }}
+                aria-label="Close OTP modal"
+              >
+                ×
+              </button>
+            </div>
+            <OtpCreation />
+          </div>
+        </div>
+      )}
 
       {/* <footer className="footer">
         <p>Charginguu © 2026. Find, book, and pay for your mobile charging in one place.</p>
